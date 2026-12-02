@@ -40,7 +40,31 @@ def test_bpe_compression_ratio():
     assert ratio > 1.0
 
 
+def test_bpe_special_tokens_and_save_load():
+    tok = BPETokenizer()
+    tok.train("Bonjour le monde ! Bonjour le soleil !", vocab_size=270)
+
+    sample = "Bonjour<|fin|><|user|>Salut<|assistant|>Bonjour !"
+    ids = tok.encode(sample)
+    # Les tokens spéciaux doivent être encodés en un seul ID chacun
+    assert tok.special_tokens["<|fin|>"] in ids
+    assert tok.special_tokens["<|user|>"] in ids
+    assert tok.special_tokens["<|assistant|>"] in ids
+    assert tok.decode(ids) == sample
+
+    tmp_path = Path(__file__).resolve().parent / "_tmp_tok.json"
+    try:
+        tok.save(str(tmp_path))
+        loaded = BPETokenizer.load(str(tmp_path))
+        assert loaded.encode(sample) == ids
+        assert loaded.decode(ids) == sample
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
 if __name__ == "__main__":
     test_bpe_roundtrip_1000_texts()
     test_bpe_compression_ratio()
+    test_bpe_special_tokens_and_save_load()
     print("Tous les tests BPE sont passés !")
