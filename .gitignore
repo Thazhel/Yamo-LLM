@@ -1,0 +1,26 @@
+# Données et sorties d'entraînement (hors git)
+data/
+runs/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Cache Python & tests
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Checkpoints et poids éventuels hors runs/
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+# Configuration — Étape 0 : Modèle bigramme au niveau caractère
+
+[data]
+corpus_path = "data/corpus.txt"
+train_split = 0.9
+
+[model]
+# vocab_size sera déterminé dynamiquement par le tokenizer caractère
+
+[training]
+batch_size = 32
+block_size = 8        # longueur de contexte (pour le bigramme, seul le dernier token compte, mais prépare la suite)
+max_steps = 3000
+eval_interval = 300
+eval_iters = 200
+learning_rate = 1e-2
+seed = 42
+
+[generation]
+max_new_tokens = 300
