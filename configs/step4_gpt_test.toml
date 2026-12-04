@@ -1,0 +1,30 @@
+# Configuration — Étape 4 : Premier entraînement GPT (test du pipeline sur Monte-Cristo)
+
+[data]
+train_bin = "data/train.bin"
+val_bin = "data/val.bin"
+tokenizer_path = "data/tokenizer.json"
+
+[model]
+vocab_size = 1024
+block_size = 128
+n_layer = 4
+n_head = 4
+d_model = 128
+
+[training]
+batch_size = 32
+max_steps = 2000
+eval_interval = 200
+eval_iters = 50
+learning_rate = 6e-4
+min_lr = 6e-5
+warmup_steps = 100
+weight_decay = 0.1
+grad_clip = 1.0
+seed = 42
+out_dir = "runs/step4_test"
+resume = false
+
+[generation]
+max_new_tokens = 150
